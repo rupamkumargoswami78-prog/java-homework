@@ -1,0 +1,151 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Loader */
+#loader {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease;
+}
+
+.loader-text {
+  font-size: 1.5rem;
+  opacity: 0.8;
+}
+
+/* Slides */
+#slides {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: all 0.8s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 1;
+  animation: zoomBg 6s ease-in-out forwards;
+}
+
+/* Cinematic zoom */
+@keyframes zoomBg {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+/* Overlay */
+.slide::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+/* HW blur */
+.slide.hw-bg::before {
+  backdrop-filter: blur(8px);
+  background: rgba(0,0,0,0.6);
+}
+
+/* Content */
+.center {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Text */
+h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 1.2rem;
+  opacity: 0.85;
+}
+
+/* Buttons */
+.nav-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+.btn {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 30px;
+  background: #111;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #fff;
+  color: #000;
+  transform: scale(1.05);
+}
+
+.btn.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Image */
+.hw-img {
+  max-width: 85%;
+  max-height: 70vh;
+  border-radius: 15px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+}
+
+/* Indicator */
+#pageIndicator {
+  position: fixed;
+  bottom: 20px;
+  right: 30px;
+  opacity: 0.6;
+}

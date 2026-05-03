@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Java Homework Submission</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-text">Loading...</div>
+</div>
+
+<!-- Page Indicator -->
+<div id="pageIndicator">1 / 20</div>
+
+<!-- Sound -->
+<audio id="clickSound" src="click.mp3"></audio>
+
+<!-- Slides -->
+<div id="slides">
+
+  <!-- Landing -->
+  <section class="slide active bg" style="background-image:url('bg.jpg')">
+    <div class="center">
+      <h1>Let's</h1>
+      <button class="btn" onclick="nextSlide()">Start</button>
+    </div>
+  </section>
+
+  <!-- Info -->
+  <section class="slide bg" style="background-image:url('bg2.jpg')">
+    <div class="center">
+      <h1>Java Homework</h1>
+      <p>Name: Rupam Kumar Goswami & Sourajit Majumder & Sanjana Pramanik</p>
+      <p>Class: 9B</p>
+      <div class="nav-buttons">
+        <button class="btn" onclick="prevSlide()">Previous</button>
+        <button class="btn" onclick="nextSlide()">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section class="slide bg" style="background-image:url('bg3.jpg')">
+    <div class="center">
+      <h2>Introduction</h2>
+      <p>This website contains our Java homework.</p>
+      <div class="nav-buttons">
+        <button class="btn" onclick="prevSlide()">Previous</button>
+        <button class="btn" onclick="nextSlide()">Next</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const slidesContainer = document.getElementById("slides");
+
+/* HW Slides */
+for (let i = 1; i <= 17; i++) {
+  const slide = document.createElement("section");
+  slide.className = "slide hw-bg";
+  slide.style.backgroundImage = `url('img${i}.jpg')`;
+
+  slide.innerHTML = `
+    <div class="center">
+      <img src="img${i}.jpg" class="hw-img">
+      <div class="nav-buttons">
+        <button class="btn" onclick="prevSlide()">Previous</button>
+        <button class="btn" onclick="nextSlide()">Next</button>
+      </div>
+    </div>
+  `;
+
+  slidesContainer.appendChild(slide);
+}
+
+/* Final Slide */
+const finalSlide = document.createElement("section");
+finalSlide.className = "slide bg";
+finalSlide.style.backgroundImage = "url('bg-end.jpg')";
+
+finalSlide.innerHTML = `
+  <div class="center">
+    <h1>Java Homework Submission Complete</h1>
+    <p>Thank you Sir</p>
+    <div class="nav-buttons">
+      <button class="btn" onclick="prevSlide()">Previous</button>
+      <button class="btn" onclick="endPresentation()">End</button>
+    </div>
+  </div>
+`;
+
+slidesContainer.appendChild(finalSlide);
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
